@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#16213e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Masa Tenisi P2P</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ANA MENÜ -->
+<div id="screen-menu" class="screen active">
+  <div class="logo">🏓</div>
+  <h1>Masa Tenisi</h1>
+  <p class="subtitle">Jiroskop destekli P2P oyun</p>
+  <div class="menu-buttons">
+    <button id="btn-single" class="btn primary">
+      <span class="btn-icon">🤖</span> Tek Oyunculu (Bot)
+    </button>
+    <button id="btn-host" class="btn">
+      <span class="btn-icon">📡</span> Oda Kur (P2P)
+    </button>
+    <button id="btn-join" class="btn">
+      <span class="btn-icon">🔗</span> Odaya Katıl
+    </button>
+  </div>
+  <p id="sensor-status" class="hint"></p>
+</div>
+
+<!-- ODA KURMA -->
+<div id="screen-host" class="screen">
+  <h2>📡 Oda Kuruldu</h2>
+  <div id="qr-container"><canvas id="qr-canvas"></canvas></div>
+  <p class="hint">Oda ID:</p>
+  <p id="room-id" class="code">------</p>
+  <p class="hint">Diğer oyuncu QR kodu okutsun veya ID'yi girsin</p>
+  <div class="pulse">Diğer oyuncu bekleniyor...</div>
+  <button id="btn-cancel-host" class="btn small">İptal</button>
+</div>
+
+<!-- ODAYA KATILMA -->
+<div id="screen-join" class="screen">
+  <h2>🔗 Odaya Katıl</h2>
+  <button id="btn-scan" class="btn primary">📷 QR Kod Tara</button>
+  <div id="scanner" class="scanner hidden"><video id="scan-video" playsinline></video></div>
+  <p class="hint">veya Oda ID'sini elle gir:</p>
+  <input id="input-room" placeholder="pp-xxxxxx" autocomplete="off" />
+  <button id="btn-connect" class="btn primary">Bağlan</button>
+  <button id="btn-cancel-join" class="btn small">İptal</button>
+</div>
+
+<!-- KALİBRASYON -->
+<div id="screen-calib" class="screen">
+  <h2>🎯 Hazırlık</h2>
+  <p id="calib-status" class="hint">Telefonu yatay tut, sonra kalibre et</p>
+  <div class="calib-icon">📱↔️</div>
+  <button id="btn-calibrate" class="btn primary">Kalibre Et ve Başla</button>
+  <button id="btn-calib-skip" class="btn small">Kalibrasyonsuz Başla</button>
+</div>
+
+<!-- OYUN -->
+<div id="screen-game" class="screen game-screen">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud">
+    <div class="score-box me"><span class="label">SEN</span><span id="score-me">0</span></div>
+    <div class="score-box op"><span class="label">RAKİP</span><span id="score-op">0</span></div>
+  </div>
+  <div id="warning" class="warning hidden"></div>
+  <div id="sensor-bar">
+    <div id="paddle-indicator"></div>
+  </div>
+  <button id="btn-calib-ingame" class="small-btn">⨀ Kalibre</button>
+</div>
+
+<!-- MAÇ SONU -->
+<div id="screen-end" class="screen">
+  <h2 id="end-title">Maç Bitti</h2>
+  <p id="end-score" class="final-score"></p>
+  <div class="menu-buttons">
+    <button id="btn-replay" class="btn primary">🔄 Tekrar Oyna</button>
+    <button id="btn-menu" class="btn">🏠 Menüye Dön</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/p2p.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
